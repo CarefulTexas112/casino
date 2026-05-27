@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cazino Clicker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- LEFT SECTION: Casino Games -->
+        <section class="left-section">
+            <h2>Casino Games</h2>
+            <div class="games-list">
+                <div class="game-item">
+                    <h4>🎰 Slots</h4>
+                    <p>Cost: $1</p>
+                    <button class="game-btn" data-index="0">Buy</button>
+                </div>
+                <div class="game-item">
+                    <h4>♠️ Blackjack</h4>
+                    <p>Cost: $150</p>
+                    <button class="game-btn" data-index="1">Buy</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MIDDLE SECTION: Clicker -->
+        <section class="middle-section">
+            <h2>Clicker</h2>
+            <div class="clicker-area">
+                <button id="clickerBtn" class="clicker-button"><img src="aplis.jpeg" alt="Click me!" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover;"></button>
+                <div class="stats-container">
+                    <p id="clickCount">Clicks: 0</p>
+                    <p id="score">Money: $0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT SECTION: Upgrades -->
+        <section class="right-section">
+            <h2>Upgrades</h2>
+            <div class="upgrades-list">
+                <div class="upgrade-item">
+                    <h4>Click Multiplier</h4>
+                    <p>Cost: $10</p>
+                    <button class="upgrade-btn" data-index="0">Buy</button>
+                </div>
+                <div class="upgrade-item">
+                    <h4>Click per sec</h4>
+                    <p>Cost: $25</p>
+                    <button class="upgrade-btn" data-index="1">Buy</button>
+                </div>
+                <div class="upgrade-item">
+                    <h4>Mega Click</h4>
+                    <p>Cost: $100</p>
+                    <button class="upgrade-btn" data-index="2">Buy</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Slots Modal -->
+    <div id="slotsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>🎰 Lucky Slots 🎰</h2>
+            <div class="slots-container">
+                <div class="reel" id="reel1">🍒</div>
+                <div class="reel" id="reel2">🍋</div>
+                <div class="reel" id="reel3">🔔</div>
+            </div>
+            <div class="bet-controls">
+                <p>Your Balance: <span id="modalBalance">$0</span></p>
+                <label for="betAmount">Bet Amount:</label>
+                <input type="number" id="betAmount" value="10" min="1">
+                <button id="spinBtn">SPIN!</button>
+            </div>
+            <p id="slotMessage"></p>
+        </div>
+    </div>
+
+    <!-- Blackjack Modal -->
+    <div id="blackjackModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="close-bj-btn close-btn">&times;</span>
+            <h2>♠️ Blackjack ♠️</h2>
+            <div class="bj-board">
+                <div class="bj-hand">
+                    <p>Dealer's Hand: <span id="dealerTotal">?</span></p>
+                    <div id="dealerCards" class="card-area"></div>
+                </div>
+                <div class="bj-hand">
+                    <p>Your Hand: <span id="playerTotal">0</span></p>
+                    <div id="playerCards" class="card-area"></div>
+                    <p id="splitTotalLabel" style="display:none;">Split Hand: <span id="splitTotal">0</span></p>
+                    <div id="splitCards" class="card-area" style="display:none;"></div>
+                </div>
+            </div>
+            <div class="bet-controls">
+                <p>Balance: <span id="bjBalanceDisplay">$0</span></p>
+                <label>Bet:</label>
+                <input type="number" id="bjBetAmount" value="50" min="10">
+                <div class="bj-actions">
+                    <button id="bjDealBtn">Deal</button>
+                    <button id="bjHitBtn" disabled>Hit</button>
+                    <button id="bjSplitBtn" disabled>Split</button>
+                    <button id="bjStandBtn" disabled>Stand</button>
+                </div>
+            </div>
+            <p id="bjMessage"></p>
+        </div>
+    </div>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>
